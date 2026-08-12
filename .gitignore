@@ -1,3 +1,8 @@
-.venv/
-/backend/config/__pycache__
+/.venv
 /backend/__pycache__
+/backend/config/__pycache__
+/backend/diagnostics
+/backend/executions/__pycache__
+/backend/projects/__pycache__
+/backend/executions/migrations/__pycache__
+/backend/projects/migrations/__pycache__
