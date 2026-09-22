@@ -6,3 +6,10 @@
 /backend/projects/__pycache__
 /backend/executions/migrations/__pycache__
 /backend/projects/migrations/__pycache__
+/backend/executions/services/__pycache__
+/backend/media/execution_evidence
+/backend/media
+/backend/projects/analyzers/__pycache__
+/backend/projects/services/__pycache__
+/backend/runtime
+/docker-test-evidence

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-
+import zipfile
 from .models import Project
 
 
@@ -37,3 +37,21 @@ class JoinProjectSerializer(serializers.Serializer):
         allow_blank=False,
         write_only=True,
     )
+    
+class TestPackageUploadSerializer(serializers.Serializer):
+    file = serializers.FileField()
+
+    def validate_file(self, value):
+        if not value.name.lower().endswith(".zip"):
+            raise serializers.ValidationError(
+                "Only ZIP files are supported."
+            )
+
+        if not zipfile.is_zipfile(value):
+            raise serializers.ValidationError(
+                "The uploaded file is not a valid ZIP archive."
+            )
+
+        value.seek(0)
+
+        return value

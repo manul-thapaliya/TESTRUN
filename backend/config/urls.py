@@ -22,7 +22,10 @@ urlpatterns = [
     path(
         "api/projects/",
         include("projects.urls"),
+    ), 
+    path(
+        "api/executions/",
+        include("executions.urls"),
     ),
-      
-    
+        
 ]

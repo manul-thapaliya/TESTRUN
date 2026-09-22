@@ -14,16 +14,13 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load environment variables from:
+# C:\TESTRUN\backend\.env
 load_dotenv(BASE_DIR / ".env")
+SECRET_KEY = os.environ["SECRET_KEY"]
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-9m1+8)&fjv)j%6-*#t$sy8+93f+2s_$k$j0+y_3hz83md(hp+#'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -58,6 +55,12 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'config.urls'
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+RUN_ATTEMPT_ROOT = BASE_DIR / "runtime" / "attempts"
+RUN_EVIDENCE_ROOT = BASE_DIR / "media" / "execution_evidence"
+
 
 TEMPLATES = [
     {
